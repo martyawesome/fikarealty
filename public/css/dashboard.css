@@ -1,0 +1,326 @@
+:root {
+    --bg-main: #F1F3F6;
+    --bg-card: #FFFFFF;
+    --yellow-primary: #FFEC00;
+    --text-main: #1A1D1F;
+    --text-soft: #A2A5B9;
+    --border-light: #EFEFEF;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+}
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Styling */
+.dashboard-sidebar {
+    width: 260px;
+    background: var(--bg-card);
+    padding: 35px 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-top-right-radius: 30px;
+    border-bottom-right-radius: 30px;
+    box-shadow: 5px 0 20px rgba(0, 0, 0, 0.02);
+}
+
+.sidebar-logo {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 40px;
+    letter-spacing: -0.5px;
+}
+
+.nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 18px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--text-soft);
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+    background-color: #FAFAFA;
+    color: var(--text-main);
+}
+
+.nav-link.active {
+    background-color: var(--yellow-primary);
+    color: var(--text-main);
+    box-shadow: 0 6px 20px rgba(255, 236, 0, 0.35);
+}
+
+.nav-badge {
+    margin-left: auto;
+    background: var(--text-main);
+    color: #FFF;
+    font-size: 11px;
+    font-weight: 700;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logout-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+}
+
+/* Main Content Area */
+.dashboard-main {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #E2E8F0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #718096;
+}
+
+.avatar img {
+    object-fit: contain;
+}
+
+.user-name {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.user-sub {
+    font-size: 13px;
+    color: var(--text-soft);
+    margin: 0;
+}
+
+.search-bar {
+    position: relative;
+    width: 260px;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 12px 20px 12px 42px;
+    border-radius: 50px;
+    border: none;
+    background: var(--bg-card);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+    font-size: 14px;
+    outline: none;
+}
+
+/* Grid Layout */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+}
+
+.card {
+    background: var(--bg-card);
+    border-radius: 28px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+}
+
+.balance-card-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.balance-amount {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 5px 0 10px 0;
+}
+
+.growth-indicator {
+    color: #B89B00;
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cta-box {
+    text-align: center;
+    width: 200px;
+}
+
+.cta-button {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: var(--yellow-primary);
+    border: none;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 236, 0, 0.4);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 15px;
+    transition: transform 0.2s;
+}
+
+.cta-button:hover {
+    transform: scale(1.05);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+
+.nav-item-group {
+    list-style: none;
+    width: 240px;
+}
+
+.nav-parent {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+}
+
+.nav-sub-list {
+    list-style: none;
+    padding-left: 18px;
+    margin: 4px 0 0 12px;
+    border-left: 2px solid #e2e8f0; /* Tree connector line */
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.sub-item {
+    display: block;
+    padding: 8px 12px;
+    font-size: 14px;
+    color: #475569;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.15s ease;
+}
+
+
+/* Center and space out the pagination container */
+.pagination-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+/* Customizing Bootstrap 5 Pagination Elements */
+.pagination {
+    display: flex;
+    padding-left: 0;
+    list-style: none;
+    gap: 0.35rem; /* Creates clean spacing between page buttons */
+}
+
+/* Individual page links */
+.pagination .page-item .page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0.875rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #4b5563; /* Dark gray text */
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem; /* Smooth rounded corners */
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Hover state */
+.pagination .page-item .page-link:hover {
+    color: #1f2937;
+    background-color: #f3f4f6;
+    border-color: #d1d5db;
+}
+
+/* Active Page State (Matches your brand accent color, e.g., Fika gold/yellow) */
+.pagination .page-item.active .page-link {
+    z-index: 3;
+    color: #ffffff;
+    background-color: #f59e0b; /* Change this to your primary button/brand color */
+    border-color: #f59e0b;
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* Disabled State (e.g., Previous button on page 1) */
+.pagination .page-item.disabled .page-link {
+    color: #9ca3af;
+    background-color: #f9fafb;
+    border-color: #f3f4f6;
+    cursor: not-allowed;
+    box-shadow: none;
+}

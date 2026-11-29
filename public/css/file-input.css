@@ -1,0 +1,31 @@
+/* Hide the default file input visually or functionally */
+.file-input {
+  display: none;
+}
+
+/* Style the custom button (the label) */
+.custom-file-btn {
+  background-color: yellow;
+  color:black;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: sans-serif;
+  font-weight: 500;
+  display: inline-block;
+  transition: background-color 0.2s ease;
+}
+
+.custom-file-btn:hover {
+  background-color: #0056b3;
+}
+
+/* Optional wrapper styling */
+.file-upload-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: sans-serif;
+  font-size: 14px;
+  color: #333;
+}

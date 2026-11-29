@@ -1,0 +1,9 @@
+ /* 1. Hide the "Cover" badge on ALL photos by default */
+ #gallery-grid .cover-badge {
+     display: none;
+ }
+
+ /* 2. Automatically show it ONLY on whichever photo is currently #1 in #gallery-grid */
+ #gallery-grid .gallery-item:first-child .cover-badge {
+     display: block;
+ }
