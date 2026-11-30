@@ -41,10 +41,17 @@
                                         class="nav-link {{ request()->routeIs('listings.all') ? 'active' : '' }}">Inventory</a>
                                 </li>
                                 <li>
-                                    <a href="{{ route('listings.showAdd') }}"
-                                        class="nav-link {{ request()->routeIs('listings.showAdd') ? 'active' : '' }}">Create
+                                    <a href="{{ route('listings.show_add') }}"
+                                        class="nav-link {{ request()->routeIs('listings.show_add') ? 'active' : '' }}">Create
                                         New</a>
                                 </li>
+                                @if (auth()->user()->isAdmin())
+                                    <li>
+                                        <a href="{{ route('listings.show_pending') }}"
+                                            class="nav-link {{ request()->routeIs('listings.show_pending') ? 'active' : '' }}">Pending Listings</a>
+                                    </li>
+                                @endif
+                                 
                             </ul>
                         </li>
                         <li class="nav-item-group" style="margin-top: 25px;">

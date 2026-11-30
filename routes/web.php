@@ -23,13 +23,16 @@ Route::middleware(['auth', 'check.status'])->group(function () {
     Route::post('/admin/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::get('/admin/listings', [ListingsController::class, 'showListings'])->name('listings.all');
-    Route::get('/admin/listings/add', [ListingsController::class, 'showAdd'])->name('listings.showAdd');
+    Route::get('/admin/listings/add', [ListingsController::class, 'showAdd'])->name('listings.show_add');
     Route::post('/admin/listings/add', [ListingsController::class, 'add'])->name('listings.add');
     Route::get('/admin/listings/{listing}', [ListingsController::class, 'view'])->name('listings.view');
     Route::get('/admin/listings/{listing}/edit', [ListingsController::class, 'showEdit'])->name('listings.showEdit');
     Route::post('/admin/listings/{listing}/edit', [ListingsController::class, 'edit'])->name('listings.edit');
     Route::delete('/admin/listings/{listing}/delete', [ListingsController::class, 'destroy'])->name('listings.delete');
     Route::delete('/admin/listings/{listing}/{listingImage}/delete', [ListingsController::class, 'destroyImage'])->name('listings.images.destroy');
+    Route::get('/admin/pending_listings', [ListingsController::class, 'showPending'])->name('listings.show_pending');
+    Route::get('/admin/reject_pending_listing/{listing}', [ListingsController::class, 'rejectPending'])->name('listings.reject_pending');
+    Route::get('/admin/accept_pending_listing/{listing}', [ListingsController::class, 'acceptPending'])->name('listings.accept_pending');
 
     Route::get('/listings/{listing}/download-gallery', [ListingsController::class, 'downloadAll'])
         ->name('listings.gallery.download');

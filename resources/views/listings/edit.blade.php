@@ -93,19 +93,21 @@
                             </select>
                         </div>
 
-                        <div class="form-group">
-                            <label for="listing_status">Listing Status *</label>
-                            <select id="listing_status" name="listing_status" required>
-                                @php
-                                    $currentStatus = old('listing_status', $listing->listing_status instanceof \BackedEnum ? $listing->listing_status->value : $listing->listing_status);
-                                @endphp
-                                @foreach(\App\Enums\ListingStatus::cases() as $status)
-                                    <option value="{{ $status->value }}" @selected($currentStatus == $status->value)>
-                                        {{ ucwords(str_replace('_', ' ', $status->value)) }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
+                        @if(auth()->user()->isAdmin())
+                            <div class="form-group">
+                                <label for="listing_status">Listing Status *</label>
+                                <select id="listing_status" name="listing_status" required>
+                                    @php
+                                        $currentStatus = old('listing_status', $listing->listing_status instanceof \BackedEnum ? $listing->listing_status->value : $listing->listing_status);
+                                    @endphp
+                                    @foreach(\App\Enums\ListingStatus::cases() as $status)
+                                        <option value="{{ $status->value }}" @selected($currentStatus == $status->value)>
+                                            {{ ucwords(str_replace('_', ' ', $status->value)) }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        @endif
 
                         <div class="form-group">
                             <label for="listing_type">Listing Type *</label>
@@ -317,18 +319,6 @@
                 </form>
             </div>
         </div>
-
-        <!-- Right-hand Action Card -->
-        <aside class="side-action-column">
-            <div class="dark-promo-card">
-                <h2>Quick Tips</h2>
-                <p class="subtitle">Media & GPS Sync</p>
-                <p class="description">Adding precise GPS coordinates allows agents and clients to view and navigate
-                    properties smoothly via the integrated mobile app map screen.</p>
-                <a href="{{ route('listings.all') }}" class="btn-yellow-outline">Back to Listings</a>
-            </div>
-        </aside>
-
     </div>
 
     <script src="{{ asset('js/form-location.js') }}" defer></script>

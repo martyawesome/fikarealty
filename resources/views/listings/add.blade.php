@@ -78,16 +78,18 @@
                             </select>
                         </div>
 
-                        <div class="form-group">
-                            <label for="listing_type">Listing Type *</label>
-                            <select id="listing_type" name="listing_type" required>
-                                @foreach(\App\Enums\ListingType::cases() as $type)
-                                    <option value="{{ $type->value }}" {{ old('listing_type') === $type->value ? 'selected' : '' }}>
-                                        {{ $type->value }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
+                        @if(auth()->user()->isAdmin())
+                            <div class="form-group">
+                                <label for="listing_type">Listing Type *</label>
+                                <select id="listing_type" name="listing_type" required>
+                                    @foreach(\App\Enums\ListingType::cases() as $type)
+                                        <option value="{{ $type->value }}" {{ old('listing_type') === $type->value ? 'selected' : '' }}>
+                                            {{ $type->value }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        @endif
                     </div>
 
                     <!-- Section: Property Specifications -->
@@ -268,17 +270,6 @@
             </div>
 
         </div>
-
-        <!-- Right-hand Action Card -->
-        <aside class="side-action-column">
-            <div class="dark-promo-card">
-                <h2>Quick Tips</h2>
-                <p class="subtitle">Media & GPS Sync</p>
-                <p class="description">Adding precise GPS coordinates allows agents and clients to view and navigate
-                    properties smoothly via the integrated mobile app map screen.</p>
-                <a href="{{ route('listings.all') }}" class="btn-yellow-outline">Back to Listings</a>
-            </div>
-        </aside>
 
     </div>
 

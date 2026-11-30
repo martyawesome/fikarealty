@@ -17,6 +17,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Spatie\MediaLibrary\Support\MediaStream;
 use App\Models\User;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class ListingsController extends Controller
 {
@@ -134,10 +135,16 @@ class ListingsController extends Controller
         // 3. Create the Listing record once with all data
         $listing = Listing::create($validated);
 
+        if (auth()->user()->isAgent() && !auth()->user()->isAdmin()) {
+            $listing->agents()->attach(auth()->user());
+        }
+
         // Attach selected agents if present
         if (!empty($validated['listing_agents'])) {
             $listing->agents()->attach($validated['listing_agents']);
         }
+
+        $listing->user_id = auth()->user()->id;
 
         if ($request->hasFile('gallery')) {
             foreach ($request->file('gallery') as $index => $file) {
@@ -152,6 +159,7 @@ class ListingsController extends Controller
 
     public function showEdit(Listing $listing)
     {
+        Gate::authorize('update', $listing);
         $agents = User::role(UserType::Agent->value)->get();
         return view('listings.edit', compact('listing', 'agents'));
     }
@@ -165,7 +173,7 @@ class ListingsController extends Controller
             'price' => 'nullable|numeric|min:0',
             'property_type' => ['required', new Enum(PropertyType::class)],
             'listing_type' => ['required', new Enum(ListingType::class)],
-            'listing_status' => ['required', new Enum(ListingStatus::class)],
+            'listing_status' => ['nullable', new Enum(ListingStatus::class)],
             'property_status' => ['required', new Enum(PropertyStatus::class)],
             'bedrooms' => 'nullable|integer|min:0',
             'bathrooms' => 'nullable|integer|min:0',
@@ -209,6 +217,9 @@ class ListingsController extends Controller
         }
 
         $validated['is_featured'] = $request->has('is_featured') ? 1 : 0;
+        if (auth()->user()->isAgent() && !auth()->user()->isAdmin()) {
+            $validated['listing_status'] = ListingStatus::Pending;
+        }
 
         // 4. Update the listing record
         $listing->update($validated);
@@ -279,10 +290,29 @@ class ListingsController extends Controller
         return view('listings.view', compact('listing', 'breakdown'));
     }
 
-    public function showPendingListings()
+    public function showPending()
     {
-        $listings = Listing::currentStatus('pending')->get();
-        return view('listings.all', compact('listings'));
+        $listings = Listing::where('listing_status', ListingStatus::Pending)->paginate(10);
+        return view('listings.pending', compact('listings'));
+    }
+
+
+    public function rejectPending(Request $request, Listing $listing)
+    {
+        $listing->listing_status = ListingStatus::Rejected;
+        $listing->update();
+
+        $listings = Listing::where('listing_status', ListingStatus::Pending)->paginate(10);
+        return redirect()->route('listings.show_pending', compact('listings'))->with('success', 'Listing rejected successfully!');
+    }
+
+    public function acceptPending(Request $request, Listing $listing)
+    {
+        $listing->listing_status = ListingStatus::Published;
+        $listing->update();
+
+        $listings = Listing::where('listing_status', ListingStatus::Pending)->paginate(10);
+        return redirect()->route('listings.show_pending', compact('listings'))->with('success', 'Listing published successfully!');
     }
 
     // Helper Methods located here

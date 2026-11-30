@@ -161,11 +161,12 @@
                                     <td class="actions-column">
                                         <a href="{{ route('listings.view', $listing) }}" class="action-btn" title="View">View
                                             👁️</a>
-                                        @if (!$listing->isPending() || auth()->user()->isAdmin())
+                                        @can('update', $listing)
                                             <a href="{{ route('listings.edit', $listing) }}" class="action-btn" title="Edit">Edit
                                                 ✏️</a>
-                                        @endif
-                                        @if (auth()->user()->isAdmin())
+                                        @endcan
+
+                                        @can('delete', $listing)
                                             <form action="{{ route('listings.delete', $listing) }}" method="POST"
                                                 style="display:inline;" onsubmit="return confirm('Delete this listing?');">
                                                 @csrf
@@ -173,7 +174,7 @@
                                                 <button type="submit" class="action-btn delete-btn" title="Delete">Delete
                                                     🗑️</button>
                                             </form>
-                                        @endif
+                                        @endcan
                                     </td>
                                 </tr>
                             @empty
@@ -192,14 +193,5 @@
             </div>
 
         </div>
-
-        <!-- Right-hand Action Card (New Listing Banner) -->
-        <aside class="side-action-column">
-            <div class="dark-promo-card">
-                <h2>New Listing</h2>
-                <a href="{{ route('listings.showAdd') }}" class="btn-yellow-outline">ADD NEW LISTING</a>
-            </div>
-        </aside>
-
     </div>
 @endsection
