@@ -200,15 +200,8 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label for="latitude">Latitude (Mobile GPS)</label>
-                            <input type="number" step="0.00000001" id="latitude" name="latitude"
-                                value="{{ old('latitude', $listing->latitude) }}" placeholder="14.5826">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="longitude">Longitude (Mobile GPS)</label>
-                            <input type="number" step="0.00000001" id="longitude" name="longitude"
-                                value="{{ old('longitude', $listing->longitude) }}" placeholder="121.1733">
+                            <label for="maps_link">Maps Link</label>
+                            <input type="text" id="maps_link" name="maps_link" value="{{ old('maps_link') }}">
                         </div>
                     </div>
 

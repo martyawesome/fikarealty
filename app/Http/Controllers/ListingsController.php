@@ -71,17 +71,12 @@ class ListingsController extends Controller
         // Paginate and retain query string parameters for pagination links
         $listings = $query->latest()->paginate(10)->withQueryString();
 
-
         return view('listings.all', compact('listings'));
     }
 
     public function showListings()
     {
-        if (auth()->user()->isAdmin()) {
-            $listings = Listing::latest()->paginate(10);
-        } else {
-            $listings = Listing::where('user_id', auth()->id())->paginate(10);
-        }
+        $listings = Listing::latest()->paginate(10);
         return view('listings.all', compact('listings'));
     }
 
@@ -114,8 +109,7 @@ class ListingsController extends Controller
             'subd_village' => 'nullable|string|max:100',
             'city' => 'nullable|string|max:100',
             'province' => 'nullable|string|max:100',
-            'latitude' => 'nullable|numeric|between:-90,90',
-            'longitude' => 'nullable|numeric|between:-180,180',
+            'maps_link' => 'nullable|string',
             'photos.*' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
             'virtual_tour_url' => 'nullable|url|max:255',
             'is_featured' => 'nullable|boolean',
@@ -183,8 +177,7 @@ class ListingsController extends Controller
             'city' => 'nullable|required|string|max:100',
             'province' => 'nullable|string|max:100',
             'subd_village' => 'nullable|string|max:100',
-            'latitude' => 'nullable|numeric|between:-90,90',
-            'longitude' => 'nullable|numeric|between:-180,180',
+            'maps_link' => 'nullable|string',
             'photos.*' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
             'virtual_tour_url' => 'nullable|url|max:255',
             'is_featured' => 'nullable|boolean',
@@ -285,6 +278,14 @@ class ListingsController extends Controller
 
         return view('listings.view', compact('listing', 'breakdown'));
     }
+
+    public function showPendingListings()
+    {
+        $listings = Listing::currentStatus('pending')->get();
+        return view('listings.all', compact('listings'));
+    }
+
+    // Helper Methods located here
 
     public function reorder(Request $request, Listing $listing)
     {

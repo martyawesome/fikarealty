@@ -36,8 +36,7 @@ return new class extends Migration {
             $table->string('barangay')->nullable();
             $table->string('city')->nullable();; // e.g., Marikina, Antipolo, QC
             $table->string('province')->nullable();
-            $table->decimal('latitude', 10, 8)->nullable();   // Essential for mobile Google Maps integration
-            $table->decimal('longitude', 11, 8)->nullable();  // Essential for mobile Google Maps integration
+            $table->string('maps_link')->nullable();   // Essential for mobile Google Maps integration
 
             // --- Media & Assets ---
             $table->string('main_image')->nullable();

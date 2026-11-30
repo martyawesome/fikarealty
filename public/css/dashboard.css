@@ -310,17 +310,14 @@ body {
 .pagination .page-item.active .page-link {
     z-index: 3;
     color: #ffffff;
-    background-color: #f59e0b; /* Change this to your primary button/brand color */
-    border-color: #f59e0b;
+    background-color: yellow; /* Change this to your primary button/brand color */
+    border-color: yellow;
     font-weight: 600;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
 
-/* Disabled State (e.g., Previous button on page 1) */
-.pagination .page-item.disabled .page-link {
-    color: #9ca3af;
-    background-color: #f9fafb;
-    border-color: #f3f4f6;
-    cursor: not-allowed;
-    box-shadow: none;
+.pagination .page-item.active .page-link {
+    background-color: var(--yellow-primary) !important;
+    border-color: var(--yellow-primary)  !important;
+    color: black;
 }
