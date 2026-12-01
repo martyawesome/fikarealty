@@ -51,6 +51,10 @@
                                             class="nav-link {{ request()->routeIs('listings.show_pending') ? 'active' : '' }}">Pending Listings</a>
                                     </li>
                                 @endif
+                                <li>
+                                    <a href="{{ route('listings.show_my_listings') }}"
+                                        class="nav-link {{ request()->routeIs('listings.show_my_listings') ? 'active' : '' }}">My Listings</a>
+                                </li>
                                  
                             </ul>
                         </li>

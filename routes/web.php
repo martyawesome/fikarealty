@@ -33,6 +33,7 @@ Route::middleware(['auth', 'check.status'])->group(function () {
     Route::get('/admin/pending_listings', [ListingsController::class, 'showPending'])->name('listings.show_pending');
     Route::get('/admin/reject_pending_listing/{listing}', [ListingsController::class, 'rejectPending'])->name('listings.reject_pending');
     Route::get('/admin/accept_pending_listing/{listing}', [ListingsController::class, 'acceptPending'])->name('listings.accept_pending');
+    Route::get('/admin/my_listings', [ListingsController::class, 'showMyListings'])->name('listings.show_my_listings');
 
     Route::get('/listings/{listing}/download-gallery', [ListingsController::class, 'downloadAll'])
         ->name('listings.gallery.download');

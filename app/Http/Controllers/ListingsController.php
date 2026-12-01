@@ -81,6 +81,14 @@ class ListingsController extends Controller
         return view('listings.all', compact('listings'));
     }
 
+    public function showMyListings()
+    {
+        $listings = Listing::where('user_id', auth()->user()->id)
+            ->latest()
+            ->paginate(10);
+        return view('listings.my_listings', compact('listings'));
+    }
+
     public function showAdd()
     {
         $agents = User::role(UserType::Agent->value)->get();
