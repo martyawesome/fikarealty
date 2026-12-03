@@ -4,6 +4,7 @@ use App\Http\Controllers\UsersController;
 use App\Http\Controllers\ListingsController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\LocationController;
+use App\Http\Controllers\WebsiteController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -53,3 +54,7 @@ Route::middleware(['auth', 'check.status'])->group(function () {
 Route::get('/api/cities', [LocationController::class, 'getCities'])->name('api.cities');
 Route::get('/api/barangays', [LocationController::class, 'getBarangays'])->name('api.barangays');
 
+
+// Website Routes
+
+Route::get('/', [WebsiteController::class, 'showLandingPage'])->name('website.show_landing_page');

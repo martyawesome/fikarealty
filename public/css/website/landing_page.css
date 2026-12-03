@@ -1,0 +1,169 @@
+/* Color Palette Variables */
+:root {
+    --primary-bg: #FFFFFF;
+    --accent-yellow: #FFEC00;
+    /* Fika yellow accent color */
+    --accent-yellow-hover: #E0B228;
+    --dark-button: #1C1B1F;
+    /* Dark charcoal/black tone from reference */
+    --dark-button-hover: #313033;
+    --filter-card-bg: white;
+    /* Soft cream/taupe backdrop for search bar */
+    --text-primary: #1C1B1F;
+    --text-secondary: #6C757D;
+}
+
+body {
+    background-color: var(--primary-bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text-primary);
+    padding: 25px;
+}
+
+/* Custom Buttons */
+.btn-dark-custom {
+    background-color: var(--accent-yellow);
+    color: black !important;
+    border: none;
+    font-weight: 700;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.btn-dark-custom:hover {
+    background-color: var(--dark-button-hover);
+    color: #FFFFFF;
+}
+
+/* Logo Accent */
+.logo-accent {
+    color: var(--accent-yellow);
+    font-weight: 800;
+    line-height: 1;
+}
+
+/* Hero Section */
+.hero-section {
+    background-color: var(--primary-bg);
+    padding-top: 1rem;
+}
+
+.min-vh-75 {
+    min-height: 70vh;
+}
+
+.hero-title {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+
+.hero-description {
+    max-width: 420px;
+    line-height: 1.5;
+}
+
+.hero-image-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.hero-img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Floating Search Filter Bar */
+.search-filter-card {
+    background-color: var(--filter-card-bg);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.filter-input-group {
+    background-color: #FFFFFF !important;
+    border: 1px solid #E2E8F0;
+    height: 48px;
+}
+
+.filter-input-group input,
+.filter-input-group select {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+.filter-input-group select {
+    background-image: none;
+    /* Hide default dropdown chevron to match clean icon design */
+    cursor: pointer;
+}
+
+.filter-input-group input::placeholder {
+    color: var(--text-secondary);
+}
+
+.filter-input-group:focus-within {
+    border-color: var(--accent-yellow);
+    box-shadow: 0 0 0 0.2rem rgba(244, 196, 48, 0.25);
+}
+
+
+/* Image / Thumbnail Styling */
+.property-thumbnail {
+    width: 128px;
+    height: 96px;
+    object-fit: cover;
+}
+
+/* Navigation Link Hover Styling */
+.navbar-nav .nav-link {
+    position: relative;
+    color: #6B7280;
+    /* Default text color */
+    transition: color 0.3s ease, transform 0.3s ease;
+    padding-bottom: 6px;
+    /* Space for the animated line */
+}
+
+/* Color transition & slight vertical lift on hover */
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: var(--accent-yellow) !important;
+    /* Turns text yellow */
+    transform: translateY(-2px);
+    /* Subtle smooth hover raise */
+}
+
+/* Animated Underline Effect */
+.navbar-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0%;
+    height: 2px;
+    background-color: var(--accent-yellow);
+    border-radius: 2px;
+    transition: width 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), left 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Expand underline outward from center on hover */
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link.active::after {
+    width: 100%;
+    left: 0;
+}
+
+/* Add padding inside the select element */
+.filter-input-group .custom-select {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    padding-left: 0.75rem;
+    padding-right: 2rem; /* Keeps space so text doesn't overlap the right icon */
+    cursor: pointer;
+}
+
+/* Optional: Add padding inside the open dropdown options */
+.filter-input-group .custom-select option {
+    padding: 8px 12px;
+}
