@@ -78,18 +78,18 @@
                             </select>
                         </div>
 
-                        @if(auth()->user()->isAdmin())
-                            <div class="form-group">
-                                <label for="listing_type">Listing Type *</label>
-                                <select id="listing_type" name="listing_type" required>
-                                    @foreach(\App\Enums\ListingType::cases() as $type)
-                                        <option value="{{ $type->value }}" {{ old('listing_type') === $type->value ? 'selected' : '' }}>
-                                            {{ $type->value }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        @endif
+                        
+                        <div class="form-group">
+                            <label for="listing_type">Listing Type *</label>
+                            <select id="listing_type" name="listing_type" required>
+                                @foreach(\App\Enums\ListingType::cases() as $type)
+                                    <option value="{{ $type->value }}" {{ old('listing_type') === $type->value ? 'selected' : '' }}>
+                                        {{ $type->value }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                        
                     </div>
 
                     <!-- Section: Property Specifications -->

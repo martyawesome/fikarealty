@@ -22,8 +22,7 @@ class AuthController extends Controller
         ]);
 
         // 2. Attempt authentication
-        $remember = $request->has('remember');
-
+        $remember = $request->boolean('remember');
 
         if (Auth::attempt($credentials, $remember)) {
             // Regenerate session to prevent session fixation attacks

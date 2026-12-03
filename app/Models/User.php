@@ -15,13 +15,13 @@ use App\Enums\UserType;
 use Spatie\Permission\Traits\HasRoles;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
-
     use HasFactory, Notifiable;
     use HasRoles;
     /**
@@ -111,6 +111,17 @@ class User extends Authenticatable
         return $this->belongsToMany(User::class, 'agent_listing', 'listing_id', 'user_id')
             ->withPivot('is_primary')
             ->withTimestamps();
+    }
+
+    public function assignedListings(): BelongsToMany
+    {
+        return $this->belongsToMany(Listing::class, 'agent_listing', 'user_id', 'listing_id')
+            ->withTimestamps(); // remove if agent_listing has no created_at/updated_at
+    }
+
+    public function getAssignedListings(): LengthAwarePaginator
+    {
+        return $this->assignedListings()->paginate(10);
     }
 
 }

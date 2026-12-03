@@ -28,7 +28,7 @@
 
             <!-- Search & Filter Card -->
             <div class="card p-4 mb-4 shadow-sm">
-                <form action="{{ route('listings.index') }}" method="GET">
+                <form action="{{ route('listings.show_my_listings') }}" method="GET">
                     <div class="row g-3">
 
                         <!-- Keyword Search -->
@@ -89,7 +89,7 @@
 
                         <!-- Action Buttons -->
                         <div class="col-12 d-flex justify-content-end gap-2 mt-3">
-                            <a href="{{ route('listings.index') }}" class="btn btn-yellow-outline">Reset Filters</a>
+                            <a href="{{ route('listings.show_my_listings') }}" class="btn btn-yellow-outline">Reset Filters</a>
                             <button type="submit" class="btn btn-yellow-outline">Apply Filters</button>
                         </div>
 
@@ -98,10 +98,11 @@
             </div>
 
             <!-- Listings Data Table Card -->
-            <div class="card table-card">
+            <div class="card table-card" style="margin-top:50px;">
                 <div class="table-responsive">
                     <table class="custom-table">
                         <thead>
+                            <h4>My Listings and Assigned Listings</h4>
                             <tr>
                                 <th>IMAGE</th>
                                 <th>TITLE</th>
@@ -117,7 +118,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @forelse($listings as $listing)
+                            @forelse($combined as $listing)
                                 <tr>
                                     <td>
                                         @if($listing->getFirstMedia('gallery'))
@@ -188,7 +189,7 @@
 
                 <!-- Pagination Links -->
                 <div class="pagination-wrapper">
-                    {{ $listings->links() }}
+                    {{ $combined->links() }}
                 </div>
             </div>
 

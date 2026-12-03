@@ -18,6 +18,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 use Spatie\MediaLibrary\Support\MediaStream;
 use App\Models\User;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class ListingsController extends Controller
 {
@@ -86,7 +87,33 @@ class ListingsController extends Controller
         $listings = Listing::where('user_id', auth()->user()->id)
             ->latest()
             ->paginate(10);
-        return view('listings.my_listings', compact('listings'));
+        $assigned_listings = auth()->user()->getAssignedListings();
+
+
+        // 1. Merge and remove duplicate models by ID (keeps the first occurrence)
+        $items = $listings->getCollection()
+            ->concat($assigned_listings->getCollection())
+            ->unique('id')
+            ->values();
+
+        // 2. Build the new paginator
+        $total = $items->count();
+        $perPage = $listings->perPage() + $assigned_listings->perPage();
+        $currentPage = LengthAwarePaginator::resolveCurrentPage();
+        $pageItems = $items->slice(($currentPage - 1) * $perPage, $perPage)->values();
+
+        $combined = new LengthAwarePaginator(
+            $pageItems,
+            $total,
+            $perPage,
+            $currentPage,
+            [
+                'path' => request()->url(),
+                'query' => request()->query(),
+            ]
+        );
+
+        return view('listings.my_listings', compact('combined'));
     }
 
     public function showAdd()
@@ -143,7 +170,7 @@ class ListingsController extends Controller
         // 3. Create the Listing record once with all data
         $listing = Listing::create($validated);
 
-        if (auth()->user()->isAgent() && !auth()->user()->isAdmin()) {
+        if (auth()->user()->isAgent()) {
             $listing->agents()->attach(auth()->user());
         }
 

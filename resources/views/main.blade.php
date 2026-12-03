@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
     <link rel="icon" href="{{ asset('favicon.ico') }}">
 </head>
+
 <body>
     <div class="dashboard-layout">
         <!-- Sidebar -->
@@ -48,14 +49,15 @@
                                 @if (auth()->user()->isAdmin())
                                     <li>
                                         <a href="{{ route('listings.show_pending') }}"
-                                            class="nav-link {{ request()->routeIs('listings.show_pending') ? 'active' : '' }}">Pending Listings</a>
+                                            class="nav-link {{ request()->routeIs('listings.show_pending') ? 'active' : '' }}">Pending
+                                            Listings</a>
                                     </li>
                                 @endif
-                                <li>
+                                <!--<li>
                                     <a href="{{ route('listings.show_my_listings') }}"
                                         class="nav-link {{ request()->routeIs('listings.show_my_listings') ? 'active' : '' }}">My Listings</a>
-                                </li>
-                                 
+                                </li>-->
+
                             </ul>
                         </li>
                         <li class="nav-item-group" style="margin-top: 25px;">
@@ -71,11 +73,13 @@
                                     <a href="{{ route('users.all') }}"
                                         class="nav-link {{ request()->routeIs('users.all') ? 'active' : '' }}">Everyone</a>
                                 </li>
-                                <li>
-                                    <a href="{{ route('users.showAdd') }}"
-                                        class="nav-link {{ request()->routeIs('users.showAdd') ? 'active' : '' }}">Add
-                                        New</a>
-                                </li>
+                                @if (auth()->user()->isAdmin())
+                                    <li>
+                                        <a href="{{ route('users.showAdd') }}"
+                                            class="nav-link {{ request()->routeIs('users.showAdd') ? 'active' : '' }}">Add
+                                            New</a>
+                                    </li>
+                                @endif
                             </ul>
                         </li>
                     </div>
