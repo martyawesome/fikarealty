@@ -19,7 +19,7 @@ Route::middleware(['auth', 'check.status'])->group(function () {
         return view('dashboard');
     })->name('dashboard');
 
-    Route::get('/listings', [ListingsController::class, 'index'])->name('listings.index');
+    Route::get('/admin/listings/search', [ListingsController::class, 'index'])->name('listings.index');
 
     Route::post('/admin/logout', [AuthController::class, 'logout'])->name('logout');
 

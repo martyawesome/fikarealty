@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Listing;
+use App\Enums\ListingStatus;
 
 class WebsiteController extends Controller
 {
@@ -51,7 +52,7 @@ class WebsiteController extends Controller
 
     public function showListingsPage()
     {
-        $listings = Listing::where('user_id', auth()->user()->id)
+        $listings = Listing::where('listing_status', ListingStatus::Published->value)
             ->latest()
             ->paginate(10);
 

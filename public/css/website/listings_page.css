@@ -1,0 +1,141 @@
+/* =========================================================
+   FIKA REALTY LISTINGS CARDS (Yellow Accent Theme)
+   ========================================================= */
+
+:root {
+    --fika-yellow: #F7B928;          /* Primary Accent Yellow */
+    --fika-yellow-dark: #D99B12;     /* Hover Yellow Accent */
+    --fika-yellow-light: #FFF8E5;    /* Soft Tint Background */
+    --fika-text-dark: #12161A;       /* Dark Headers */
+    --fika-text-muted: #8C94A0;      /* Muted Labels & Subtitles */
+    --fika-card-bg: #FFFFFF;
+    --fika-radius: 20px;             /* Rounded Card Corners */
+}
+
+/* Base Card Container */
+.fika-card {
+    background-color: var(--fika-card-bg);
+    border: 1px solid #EAECEF;
+    border-radius: var(--fika-radius);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.fika-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(18, 22, 26, 0.08);
+    border-color: var(--fika-yellow);
+}
+
+/* Image Container */
+.fika-card-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: #F1F4F8;
+}
+
+.fika-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.fika-card:hover .fika-card-img {
+    transform: scale(1.04);
+}
+
+/* Floating Badge Pill */
+.fika-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(4px);
+    color: var(--fika-text-dark);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 5px 14px;
+    border-radius: 30px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    border-left: 3px solid var(--fika-yellow); /* Yellow FIKA Brand Accent */
+}
+
+/* Card Body Content */
+.fika-card-body {
+    padding-top: 16px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+/* Title & Address */
+.fika-card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+
+.fika-card-title a {
+    color: var(--fika-text-dark);
+    transition: color 0.2s ease;
+}
+
+.fika-card-title a:hover {
+    color: var(--fika-yellow-dark);
+}
+
+.fika-card-address {
+    font-size: 0.85rem;
+    color: var(--fika-text-muted);
+    margin-bottom: 12px;
+}
+
+/* Price Formatting */
+.fika-card-price {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--fika-text-dark);
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+}
+
+/* Amenities Specs Bar */
+.fika-card-specs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    flex-wrap: wrap;
+}
+
+.fika-spec-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #F6F8FA;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #4A515D;
+    transition: background-color 0.2s ease;
+}
+
+.fika-card:hover .fika-spec-item {
+    background-color: var(--fika-yellow-light);
+}
+
+.fika-spec-icon {
+    font-size: 0.9rem;
+    color: var(--fika-yellow-dark); /* FIKA Yellow icon highlights */
+}

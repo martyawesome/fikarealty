@@ -1,65 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fika Realty</title>
-
-    <!-- Bootstrap 5 CSS & Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-
-    <!-- Custom Stylesheet -->
-    <link rel="stylesheet" href="{{ asset('css/website/landing_page.css') }}">
-</head>
-
-<body>
-
-    <!-- Header Navigation -->
-    <nav class="navbar navbar-expand-lg bg-white sticky-top py-3">
-        <div class="container">
-            <!-- Brand Logo -->
-            <a class="navbar-brand fw-bold text-dark d-flex align-items-center gap-2" href="#">
-                <img src="{{ asset('img/fika-logo.png') }}" alt="Logo Photo" class="property-thumbnail">
-            </a>
-
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="navbarContent">
-                <!-- Center Links -->
-                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-4 fs-6">
-                    <li class="nav-item">
-                        <a class="nav-link text-dark fw-medium active" href="{{ route('website.landing_page') }}">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-muted fw-medium" href="#">Listings</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-muted fw-medium" href="#">Agents</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-muted fw-medium" href="#">Contact Us</a>
-                    </li>
-                </ul>
-
-                <!-- Right Actions -->
-                <div class="d-flex align-items-center gap-3">
-                    <button class="btn btn-link text-dark p-0 me-2" type="button" aria-label="Account">
-                        <i class="bi bi-person fs-4"></i>
-                    </button>
-                    <a href="#" class="btn btn-dark-custom text-white px-4 py-2 rounded-3">Sign up</a>
-                </div>
-            </div>
-        </div>
-    </nav>
-
+@extends('website/main_page')
+@section('title', 'Fika Realty')
+@section('content')
     <!-- Hero Section -->
     <section class="hero-section position-relative overflow-hidden">
         <div class="container">
-
             <!-- Floating Search Filter Bar -->
             <div class="row">
                 <div class="col-12">
@@ -118,12 +62,89 @@
                     </div>
                 </div>
             </div>
+        </div>
+        <div class="container py-4">
+            <div class="row g-4">
+                @foreach($listings as $listing)
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <article class="fika-card h-100">
 
+                            <!-- Top Image Area -->
+                            <div class="fika-card-media">
+                                <a href="{{ $listing['url'] ?? '#' }}" class="d-block w-100 h-100 position-relative">
+                                    <img src="{{ $listing->getFirstMedia('gallery') ? $listing->getFirstMediaUrl('gallery'): asset('img/listing-placeholder.avif') }}"
+                                        alt="Listing image" class="fika-card-img" loading="lazy">
+
+                                    <!-- Badge Pill (Sponsored / VIP Listing / Premium) -->
+                                    @if(!empty($listing['badge']))
+                                        <span class="fika-badge">
+                                            {{ $listing['badge'] }}
+                                        </span>
+                                    @endif
+                                </a>
+                            </div>
+
+                            <!-- Card Body -->
+                            <div class="fika-card-body">
+                                <!-- Title & Address -->
+                                <h3 class="fika-card-title">
+                                    <a href="{{ $listing['url'] ?? '#' }}" class="text-decoration-none">
+                                        {{ $listing['title'] ?? 'Modern Villa with Pool' }}
+                                    </a>
+                                </h3>
+
+                                <p class="fika-card-address text-truncate" title="{{ $listing['address'] ?? '' }}">
+                                   {{ $listing['subd_village'] }} Brgy. {{ $listing['barangay'] }}, {{ $listing['city'] }}, {{ $listing['province'] }}
+                                </p>
+
+                                <!-- Price -->
+                                <div class="fika-card-price">
+                                    ₱{{ number_format($listing['price'] , 2) }}
+                                </div>
+
+                                <!-- Amenities Bar (Beds, Baths, Area, Garage) -->
+                                <div class="fika-card-specs">
+                                    @if(isset($listing['bedrooms']))
+                                        <div class="fika-spec-item" title="Bedrooms">
+                                            <i class="bi bi-door-closed fika-spec-icon"></i>
+                                            <span>{{ $listing['bedrooms'] }}</span>
+                                        </div>
+                                    @endif
+
+                                    @if(isset($listing['bathrooms']))
+                                        <div class="fika-spec-item" title="Bathrooms">
+                                            <i class="bi bi-pip fika-spec-icon"></i>
+                                            <span>{{ $listing['baths'] }}</span>
+                                        </div>
+                                    @endif
+
+                                    @if(isset($listing['lot_area']))
+                                        <div class="fika-spec-item" title="Lot Area">
+                                            <i class="bi bi-bounding-box-circles fika-spec-icon"></i>
+                                            <span>{{ $listing['lot_area'] }} sqm</span>
+                                        </div>
+                                    @endif
+
+                                    @if(isset($listing['floor_area']))
+                                        <div class="fika-spec-item" title="Floor Area">
+                                            <i class="bi bi-bounding-box-circles fika-spec-icon"></i>
+                                            <span>{{ $listing['floor_area'] }} sqm</span>
+                                        </div>
+                                    @endif
+
+                                    @if(isset($listing['parking']))
+                                        <div class="fika-spec-item" title="Parking">
+                                            <i class="bi bi-car-front fika-spec-icon"></i>
+                                            <span>{{ $listing['parking'] }}</span>
+                                        </div>
+                                    @endif
+                                </div>
+                            </div>
+
+                        </article>
+                    </div>
+                @endforeach
+            </div>
         </div>
     </section>
-
-    <!-- Bootstrap 5 JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-
-</html>
+@endsection
