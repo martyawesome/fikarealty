@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,10 +9,11 @@
     <!-- Bootstrap 5 CSS & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    
+
     <!-- Custom Stylesheet -->
     <link rel="stylesheet" href="{{ asset('css/website/landing_page.css') }}">
 </head>
+
 <body>
 
     <!-- Header Navigation -->
@@ -19,8 +21,7 @@
         <div class="container">
             <!-- Brand Logo -->
             <a class="navbar-brand fw-bold text-dark d-flex align-items-center gap-2" href="#">
-                <img src="{{ asset('img/fika-logo.png') }}" alt="Logo Photo"
-                                class="property-thumbnail">
+                <img src="{{ asset('img/fika-logo.png') }}" alt="Logo Photo" class="property-thumbnail">
             </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
@@ -59,7 +60,7 @@
     <section class="hero-section position-relative overflow-hidden">
         <div class="container">
             <div class="row align-items-center min-vh-75 py-5">
-                
+
                 <!-- Left Column: Copy & CTA -->
                 <div class="col-lg-5 mb-5 mb-lg-0 z-2">
                     <h1 class="display-3 fw-bold hero-title text-dark mb-4">
@@ -77,7 +78,8 @@
                 <div class="col-lg-7 text-center position-relative z-1">
                     <div class="hero-image-wrapper">
                         <!-- Replace with your clean transparent background house render -->
-                        <img src="{{ asset('img/landing_house.jfif') }}" alt="Modern Dream Home" class="img-fluid hero-img">
+                        <img src="{{ asset('img/landing_house.jfif') }}" alt="Modern Dream Home"
+                            class="img-fluid hero-img">
                     </div>
                 </div>
 
@@ -88,46 +90,56 @@
                 <div class="col-12">
                     <div class="search-filter-card p-3 p-md-4 rounded-4 shadow-sm mb-5">
                         <form action="#" method="GET" class="row g-3 align-items-center">
-                            
+
                             <!-- Location Input -->
                             <div class="col-12 col-md-3">
                                 <div class="filter-input-group d-flex align-items-center bg-white px-3 py-2 rounded-3">
-                                    <input type="text" name="location" class="form-control border-0 shadow-none ps-0" placeholder="Location">
+                                    <input type="text" name="location" class="form-control border-0 shadow-none ps-0"
+                                        placeholder="Location">
                                     <i class="bi bi-geo-alt text-muted fs-5"></i>
                                 </div>
                             </div>
 
                             <!-- Property Type Dropdown -->
-                           <div class="col-12 col-md-3">
+                            <div class="col-12 col-md-3">
                                 <div class="filter-input-group d-flex align-items-center bg-white px-3 py-3 rounded-3">
-                                    <select name="type" class="form-select custom-select border-0 shadow-none ps-0 text-muted">
+                                    <select name="type"
+                                        class="form-select custom-select border-0 shadow-none ps-0 text-muted">
                                         <option value="" selected disabled>Type</option>
-                                        <option value="house-and-lot">House & Lot</option>
-                                        <option value="townhouse">Townhouse</option>
-                                        <option value="lot-only">Lot Only</option>
+                                        @foreach(\App\Enums\PropertyType::cases() as $type)
+                                            <option value="{{ $type->value }}" {{ old('property_type') === $type->value ? 'selected' : '' }}>
+                                                {{ ucwords(str_replace('_', ' ', $type->value)) }}
+                                            </option>
+                                        @endforeach
                                     </select>
                                     <i class="bi bi-house text-muted fs-5"></i>
                                 </div>
                             </div>
 
                             <!-- Price Range Dropdown -->
-                            <div class="col-12 col-md-3">
+                            <div class="col-12 col-md-2">
                                 <div class="filter-input-group d-flex align-items-center bg-white px-3 py-2 rounded-3">
-                                    <select name="price_range" class="form-select border-0 shadow-none ps-0 text-muted">
-                                        <option value="" selected disabled>Price Range</option>
-                                        <option value="1">₱3M - ₱5M</option>
-                                        <option value="2">₱5M - ₱10M</option>
-                                        <option value="3">₱10M+</option>
-                                    </select>
+                                    <input type="number" name="min_range" class="form-control border-0 shadow-none ps-0"
+                                        placeholder="Min Price Range">
+                                    <span class="fw text-dark fs-5 ms-2">₱</span>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-2">
+                                <div class="filter-input-group d-flex align-items-center bg-white px-3 py-2 rounded-3">
+                                    <input type="number" name="max_range" class="form-control border-0 shadow-none ps-0"
+                                        placeholder="Max Price Range">
                                     <span class="fw text-dark fs-5 ms-2">₱</span>
                                 </div>
                             </div>
 
                             <!-- Search Submit Button -->
-                            <div class="col-12 col-md-3">
-                                <button type="submit" class="btn btn-dark-custom text-white w-100 py-2 rounded-3">
-                                    Search
-                                </button>
+                            <div class="col-12 col-md-2">
+                                <form action="{{ route('listings.publish', $listing) }}" method="POST">
+                                    @csrf
+                                    <button type="submit" class="btn btn-dark-custom text-white w-100 py-2 rounded-3">
+                                        Search
+                                    </button>
+                                </form>
                             </div>
 
                         </form>
@@ -141,4 +153,5 @@
     <!-- Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>

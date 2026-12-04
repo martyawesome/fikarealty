@@ -58,3 +58,4 @@ Route::get('/api/barangays', [LocationController::class, 'getBarangays'])->name(
 // Website Routes
 
 Route::get('/', [WebsiteController::class, 'showLandingPage'])->name('website.show_landing_page');
+Route::get('/listings', [WebsiteController::class, 'showListingsPage'])->name('website.show_listings_page');
