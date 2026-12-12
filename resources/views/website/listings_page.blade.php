@@ -57,7 +57,6 @@
                                     Search
                                 </button>
                             </div>
-
                         </form>
                     </div>
                 </div>
@@ -113,8 +112,8 @@
 
                                     @if(isset($listing['bathrooms']))
                                         <div class="fika-spec-item" title="Bathrooms">
-                                            <i class="bi bi-pip fika-spec-icon"></i>
-                                            <span>{{ $listing['baths'] }}</span>
+                                            <i class="bi bi-droplet fika-spec-icon"></i>
+                                            <span>{{ $listing['bathrooms'] }}</span>
                                         </div>
                                     @endif
 
@@ -127,7 +126,7 @@
 
                                     @if(isset($listing['floor_area']))
                                         <div class="fika-spec-item" title="Floor Area">
-                                            <i class="bi bi-bounding-box-circles fika-spec-icon"></i>
+                                            <i class="bi bi-house-door fika-spec-icon"></i>
                                             <span>{{ $listing['floor_area'] }} sqm</span>
                                         </div>
                                     @endif
