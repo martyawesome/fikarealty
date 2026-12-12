@@ -76,7 +76,7 @@
                     <p class="text-muted fs-5 mb-4 hero-description">
                         Explore handpicked properties built for your next big step.
                     </p>
-                    <a href="#" class="btn btn-dark-custom text-white px-4 py-2 rounded-3 fs-6">
+                    <a href="{{ route('website.show_listings_page') }}" class="btn btn-dark-custom text-white px-4 py-2 rounded-3 fs-6">
                         See All Listings
                     </a>
                 </div>

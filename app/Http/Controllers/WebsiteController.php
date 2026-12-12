@@ -42,7 +42,7 @@ class WebsiteController extends Controller
         // Paginate and retain query string parameters for pagination links
         $listings = $query->latest()->paginate(20)->withQueryString();
 
-        return view('website.all', compact('listings'));
+        return view('website.listings_page', compact('listings'));
     }
 
     public function showLandingPage()

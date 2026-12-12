@@ -309,11 +309,11 @@
                     <strong id="res_reservation_fee">P{{ number_format($breakdown['reservation_fee'], 2) }}</strong>
                 </li>
                 <li class="list-group-item d-flex justify-content-between">
-                    <span id="res_dp_label">Net Downpayment ({{ $breakdown['downpayment_months'] }} mos):</span>
+                    <span id="res_dp_label">Net Downpayment:</span>
                     <strong id="res_net_dp">P{{ number_format($breakdown['net_downpayment'], 2) }}</strong>
                 </li>
                 <li class="list-group-item d-flex justify-content-between bg-light">
-                    <span><strong>Monthly Downpayment:</strong></span>
+                    <span><strong>Monthly Downpayment ({{ $breakdown['downpayment_months'] }} mos):</strong></span>
                     <strong id="res_monthly_dp">P{{ number_format($breakdown['monthly_downpayment'], 2) }} / mo</strong>
                 </li>
                 <li class="list-group-item d-flex justify-content-between">
