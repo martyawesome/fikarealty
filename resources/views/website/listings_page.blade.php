@@ -71,7 +71,7 @@
                             <!-- Top Image Area -->
                             <div class="fika-card-media">
                                 <a href="{{ $listing['url'] ?? '#' }}" class="d-block w-100 h-100 position-relative">
-                                    <img src="{{ $listing->getFirstMedia('gallery') ? $listing->getFirstMediaUrl('gallery'): asset('img/listing-placeholder.avif') }}"
+                                    <img src="{{ $listing->getFirstMedia('gallery') ? $listing->getFirstMediaUrl('gallery') : asset('img/listing-placeholder.avif') }}"
                                         alt="Listing image" class="fika-card-img" loading="lazy">
 
                                     <!-- Badge Pill (Sponsored / VIP Listing / Premium) -->
@@ -93,47 +93,47 @@
                                 </h3>
 
                                 <p class="fika-card-address text-truncate" title="{{ $listing['address'] ?? '' }}">
-                                   {{ $listing['subd_village'] }} Brgy. {{ $listing['barangay'] }}, {{ $listing['city'] }}, {{ $listing['province'] }}
+                                    {{ $listing['subd_village'] }} Brgy. {{ $listing['barangay'] }}, {{ $listing['city'] }},
+                                    {{ $listing['province'] }}
                                 </p>
 
                                 <!-- Price -->
                                 <div class="fika-card-price">
-                                    ₱{{ number_format($listing['price'] , 2) }}
+                                    ₱{{ number_format($listing['price'], 2) }}
                                 </div>
-
+                                
                                 <!-- Amenities Bar (Beds, Baths, Area, Garage) -->
                                 <div class="fika-card-specs">
-                                    @if(isset($listing['bedrooms']))
-                                        <div class="fika-spec-item" title="Bedrooms">
-                                            <i class="bi bi-door-closed fika-spec-icon"></i>
-                                            <span>{{ $listing['bedrooms'] }}</span>
-                                        </div>
-                                    @endif
-
-                                    @if(isset($listing['bathrooms']))
-                                        <div class="fika-spec-item" title="Bathrooms">
-                                            <i class="bi bi-droplet fika-spec-icon"></i>
-                                            <span>{{ $listing['bathrooms'] }}</span>
-                                        </div>
-                                    @endif
-
                                     @if(isset($listing['lot_area']))
                                         <div class="fika-spec-item" title="Lot Area">
-                                            <i class="bi bi-bounding-box-circles fika-spec-icon"></i>
+                                            Lot Area:
                                             <span>{{ $listing['lot_area'] }} sqm</span>
                                         </div>
                                     @endif
 
                                     @if(isset($listing['floor_area']))
                                         <div class="fika-spec-item" title="Floor Area">
-                                            <i class="bi bi-house-door fika-spec-icon"></i>
+                                            Floor Area:
                                             <span>{{ $listing['floor_area'] }} sqm</span>
+                                        </div>
+                                    @endif
+                                    @if(isset($listing['bedrooms']))
+                                        <div class="fika-spec-item" title="Bedrooms">
+                                            Bedrooms:
+                                            <span>{{ $listing['bedrooms'] }}</span>
+                                        </div>
+                                    @endif
+
+                                    @if(isset($listing['bathrooms']))
+                                        <div class="fika-spec-item" title="Bathrooms">
+                                            Bathrooms:
+                                            <span>{{ $listing['bathrooms'] }}</span>
                                         </div>
                                     @endif
 
                                     @if(isset($listing['parking']))
                                         <div class="fika-spec-item" title="Parking">
-                                            <i class="bi bi-car-front fika-spec-icon"></i>
+                                            Parking:
                                             <span>{{ $listing['parking'] }}</span>
                                         </div>
                                     @endif

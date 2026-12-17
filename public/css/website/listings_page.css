@@ -3,7 +3,7 @@
    ========================================================= */
 
 :root {
-    --fika-yellow: #F7B928;          /* Primary Accent Yellow */
+    --fika-yellow: #FFEC00;          /* Primary Accent Yellow */
     --fika-yellow-dark: #D99B12;     /* Hover Yellow Accent */
     --fika-yellow-light: #FFF8E5;    /* Soft Tint Background */
     --fika-text-dark: #12161A;       /* Dark Headers */
@@ -122,18 +122,20 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background-color: #F6F8FA;
+    background-color: var(--fika-yellow);
     padding: 6px 12px;
     border-radius: 20px;
-    font-size: 0.78rem;
+    font-size: 0.7rem;
     font-weight: 700;
-    color: #4A515D;
+    color: #444;
     transition: background-color 0.2s ease;
 }
 
 .fika-card:hover .fika-spec-item {
-    background-color: var(--fika-yellow-light);
+    background-color: var(--fika-yellow-light) ;
 }
+
+
 
 .fika-spec-icon {
     font-size: 0.9rem;
