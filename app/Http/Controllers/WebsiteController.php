@@ -15,7 +15,6 @@ class WebsiteController extends Controller
         // 1. Dynamic Text Search across multiple columns (partial matches)
         if ($request->filled('search')) {
             $search = $request->input('search');
-
             $query->where(function ($q) use ($search) {
                 $q->where('title', 'like', "%{$search}%")
                     ->orWhere('location', 'like', "%{$search}%")
